@@ -2,6 +2,8 @@
 
 FilmFanatic es una aplicación web hecha con **React** para buscar, explorar y descubrir **películas y series**, con enlaces a IMDb, dónde verlas, tráilers, reparto, reseñas y favoritos. Usa la API de **The Movie Database (TMDb)**.
 
+![Pantalla principal de FilmFanatic](docs/captura.jpg)
+
 ---
 
 ## ✨ Características
