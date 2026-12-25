@@ -1,97 +1,99 @@
 # 🎬 FilmFanatic
 
-FilmFanatic es una aplicación web hecha con **React** para buscar, explorar y descubrir **películas y series**, con enlaces a IMDb, dónde verlas, tráilers, reparto, reseñas y favoritos. Usa la API de **The Movie Database (TMDb)**.
+*[Leer en español](README.es.md)*
 
-![Pantalla principal de FilmFanatic](docs/captura.jpg)
+FilmFanatic is a web application built with **React** to search, explore and discover **movies and TV shows**, with IMDb links, where to watch them, trailers, cast, reviews and favorites. It uses **The Movie Database (TMDb)** API.
 
----
-
-## ✨ Características
-
-- Búsqueda en tiempo real de películas y series (con debounce)
-- Selector **Películas / Series**
-- Filtros: Populares, Recientes, Mejor valoradas, Todo el tiempo, y por género
-- Ficha completa: año, duración, clasificación por edad, géneros, votos, sinopsis
-- Tráiler de YouTube integrado
-- **Reparto con fotos** → ficha del actor con biografía y filmografía
-- **Reseñas** de usuarios y **títulos similares**
-- **Dónde verla**: plataformas de streaming (datos de JustWatch vía TMDb)
-- Enlace externo configurable (IMDb por defecto; el usuario puede cambiar el dominio)
-- Sistema de **favoritos** persistente
-- **Modo claro / oscuro** con animación de transición
-- **Idioma Español / Inglés** (contenido e interfaz)
-- **Censura de contenido adulto** (Libre / Censurar / Ocultar) por clasificación de edad
-- Dos modos de interacción: detalle integrado o ventana emergente
-- **Enlaces compartibles** por película/serie/actor (react-router)
-- **Botón de compartir** (copiar enlace, WhatsApp, X, Facebook, nativo) con **vista previa Open Graph** para bots de redes
-- **Cargar más** (paginación) y skeletons de carga
-- Atribución a TMDb, manejo de errores, accesibilidad (foco atrapado en modales)
-- PWA instalable
-- Exclusión de resultados relacionados con tiburones (según requerimiento)
+![FilmFanatic main screen](docs/captura.jpg)
 
 ---
 
-## 🧰 Tecnologías
+## ✨ Features
+
+- Real-time search for movies and TV shows (with debounce)
+- **Movies / TV shows** switch
+- Filters: Popular, Recent, Top rated, All time, and by genre
+- Full details: year, runtime, age rating, genres, votes, synopsis
+- Built-in YouTube trailer
+- **Cast with photos** → actor page with biography and filmography
+- User **reviews** and **similar titles**
+- **Where to watch**: streaming platforms (JustWatch data via TMDb)
+- Configurable external link (IMDb by default; the user can change the domain)
+- Persistent **favorites**
+- **Light / dark mode** with an animated transition
+- **Spanish / English** (content and interface)
+- **Adult content filter** (Show / Blur / Hide) based on age rating
+- Two interaction modes: inline details or pop-up window
+- **Shareable links** for each movie, show and actor (react-router)
+- **Share button** (copy link, WhatsApp, X, Facebook, native) with an **Open Graph preview** for social network bots
+- **Load more** (pagination) and loading skeletons
+- TMDb attribution, error handling, accessibility (focus trapped in modals)
+- Installable PWA
+- Shark-related results are excluded (as required)
+
+---
+
+## 🧰 Technologies
 
 - React, React Router
 - Axios
-- TMDb API (proxy serverless para ocultar la clave en producción)
-- React Slick (carrusel)
-- CSS con variables (temas claro/oscuro)
+- TMDb API (serverless proxy that hides the key in production)
+- React Slick (carousel)
+- CSS with variables (light/dark themes)
 
 ---
 
-## 📁 Estructura
+## 📁 Structure
 
 ```
 api/
-├── tmdb.js            # Proxy serverless (Vercel) que oculta la API key
-└── preview.js         # Vista previa Open Graph al compartir enlaces
+├── tmdb.js            # Serverless proxy (Vercel) that hides the API key
+└── preview.js         # Open Graph preview when sharing links
 src/
-├── App.js             # Orquestador principal
-├── api.js             # Todas las llamadas a TMDb + helpers
-├── i18n.js            # Textos ES / EN
-├── Icons.js           # Iconos SVG
-├── sharkFilter.js     # Filtro de películas de tiburones
-├── MovieCarousel.js   # Carrusel
-├── DetailModal.js     # Ficha ampliada (reparto, reseñas, similares)
-├── PersonModal.js     # Ficha del actor + filmografía
-├── SettingsMenu.js    # Configuración (idioma, orden, tema, contenido, enlace)
-├── StarRating.js      # Estrellas 1–5 con medias
-├── Review.js          # Reseña individual
-└── ... (estilos .css)
+├── App.js             # Main orchestrator
+├── api.js             # All TMDb calls + helpers
+├── i18n.js            # ES / EN texts
+├── Icons.js           # SVG icons
+├── sharkFilter.js     # Shark movie filter
+├── MovieCarousel.js   # Carousel
+├── DetailModal.js     # Expanded details (cast, reviews, similar titles)
+├── PersonModal.js     # Actor page + filmography
+├── SettingsMenu.js    # Settings (language, order, theme, content, link)
+├── StarRating.js      # 1–5 stars with halves
+├── Review.js          # Single review
+└── ... (.css styles)
 ```
 
 ---
 
-## 🛠️ Instalación local
+## 🛠️ Local installation
 
 ```bash
 npm install
 npm start
 ```
 
-Crea un archivo **`.env`** en la raíz con tu clave de TMDb (solo para desarrollo):
+Create a **`.env`** file in the root folder with your TMDb key (development only):
 
 ```
-REACT_APP_API_KEY=tu_clave_de_tmdb
+REACT_APP_API_KEY=your_tmdb_key
 ```
 
-> Consigue una clave gratis en https://www.themoviedb.org/settings/api
+> Get a free key at https://www.themoviedb.org/settings/api
 
 ---
 
-## 🚀 Despliegue (Vercel) con la API key oculta
+## 🚀 Deployment (Vercel) with the API key hidden
 
-En producción la app **no** usa `REACT_APP_API_KEY` (que quedaría expuesta en el navegador). En su lugar llama al proxy serverless `api/tmdb.js`, que guarda la clave del lado del servidor.
+In production the app does **not** use `REACT_APP_API_KEY` (it would be exposed in the browser). Instead it calls the serverless proxy `api/tmdb.js`, which keeps the key on the server side.
 
-Pasos:
+Steps:
 
-1. Sube el proyecto a Vercel.
-2. En **Settings → Environment Variables** agrega:
-   - `TMDB_API_KEY` = tu clave de TMDb
-   - (No definas `REACT_APP_API_KEY` en producción, para que la clave no viaje al navegador.)
-3. Deploy. Las rutas compartibles (`/movie/123`, etc.) funcionan gracias a `vercel.json`.
+1. Upload the project to Vercel.
+2. In **Settings → Environment Variables** add:
+   - `TMDB_API_KEY` = your TMDb key
+   - (Do not define `REACT_APP_API_KEY` in production, so the key never reaches the browser.)
+3. Deploy. Shareable routes (`/movie/123`, etc.) work thanks to `vercel.json`.
 
 ---
 
@@ -101,10 +103,10 @@ Pasos:
 npm test
 ```
 
-Incluye pruebas de las funciones clave: filtro de tiburones, armado de URL del enlace, clasificación adulta e idioma.
+They cover the key functions: shark filter, link URL building, adult rating and language.
 
 ---
 
-## 📄 Licencia
+## 📄 License
 
-MIT. Créditos de datos: The Movie Database (TMDb). Este producto usa la API de TMDb pero no está avalado ni certificado por TMDb.
+MIT. Data credits: The Movie Database (TMDb). This product uses the TMDb API but is not endorsed or certified by TMDb.
